@@ -1,0 +1,119 @@
+/* livingHR Proposal Template — shared styles
+ * Slide canvas: 1190 x 1684 px (portrait, letter-ratio ~8.5x11)
+ * Source fonts from PPTX: DM Sans (body) + Poppins (display)
+ */
+
+/* ─────────── Design tokens ─────────── */
+:root {
+  /* Colors (from theme inspection) */
+  --ivory: #FFFCF7;
+  --ivory-alt: #FAF7F3;
+  --navy: #142D4F;
+  --navy-alt: #142C4F;
+  --slate: #55565A;
+  --gray: #737373;
+  --white: #FFFFFF;
+
+  /* Accents (from color strip image) */
+  --teal: #02B1AD;
+  --mint: #B6E1DA;
+  --light-teal: #E2F3F0;
+  --forest: #4B7B73;
+  --sky: #52B9EA;
+  --blue: #3E72B3;
+  --orange: #F8A05A;
+  --coral: #F27F6D;
+  --peach: #F9C99D;
+  --gold: #F5B335;
+
+  /* Type scale — pt → px (×1.333) from source */
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+/* ─────────── Reset within deck-stage ─────────── */
+deck-stage { font-family: var(--font-body); color: var(--navy); }
+
+deck-stage > section {
+  font-family: var(--font-body);
+  color: var(--navy);
+  background: var(--ivory);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+deck-stage > section * { box-sizing: border-box; }
+
+/* ─────────── Shared slide elements ─────────── */
+
+/* Vertical color strip divider — sits at x=591, y=583, 9px wide, 1191px tall.
+ * Displayed as the brand "rainbow" split down the middle of most slides. */
+.color-strip {
+  position: absolute;
+  left: 591px;
+  top: 583px;
+  width: 9px;
+  height: 1191px;
+  background-image: url('../assets/color-strip.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Horizontal color strip (rotated 90° version) */
+.color-strip-h {
+  position: absolute;
+  width: 1191px;
+  height: 9px;
+  background-image: url('../assets/color-strip.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform: rotate(90deg);
+  transform-origin: center;
+}
+
+/* Page number / footer strip on content slides */
+.page-footer {
+  position: absolute;
+  left: 119px;
+  bottom: 118px;
+  right: 119px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--slate);
+  letter-spacing: 0.02em;
+}
+
+.page-footer .pagenum {
+  font-weight: 700;
+}
+
+/* ─────────── Text patterns ─────────── */
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--navy);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ivory);
+  line-height: 1.05;
+}
+
+h1, h2, h3, h4, h5, h6, p { margin: 0; padding: 0; }
